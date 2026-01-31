@@ -1,0 +1,91 @@
+/* style.css - التنسيقات الإضافية لنظام حقل الوفاء */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+
+:root {
+    --primary-glow: conic-gradient(from 180deg at 50% 50%, #16abff33 0deg, #0885ff33 55deg, #54d6ff33 120deg, #0071ff33 160deg, transparent 360deg);
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+}
+
+/* تأثير الزجاج (Glassmorphism) */
+.glass-effect {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* حركة شريط الأخبار العاجلة */
+.animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    padding-right: 100%;
+    animation: marquee 25s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translate(100%, 0); }
+    100% { transform: translate(-100%, 0); }
+}
+
+/* تحسين مظهر أزرار الإدارة عند الضغط */
+button:active {
+    transform: scale(0.95);
+}
+
+/* خلفية متدرجة متحركة خفيفة للشاشات */
+#landing-page {
+    background: radial-gradient(circle at center, #1e1b4b 0%, #020617 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+#landing-page::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: var(--primary-glow);
+    filter: blur(80px);
+    top: -150px;
+    right: -150px;
+    opacity: 0.5;
+}
+
+/* تحسين عرض الفيديو ليكون مريحاً للعين */
+video {
+    background-color: #000;
+    transition: opacity 0.5s ease;
+}
+
+/* تراكب النتيجة (Scoreboard) */
+.scoreboard-container {
+    border-bottom: 3px solid rgba(79, 70, 229, 0.5);
+}
+
+/* تخصيص مؤشر الكتابة في الحقول */
+input::placeholder {
+    color: #475569;
+}
+
+/* تحسين شريط التمرير (Scrollbar) */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+}
